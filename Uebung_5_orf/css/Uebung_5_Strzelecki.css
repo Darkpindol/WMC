@@ -1,0 +1,214 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 15px;
+    background-color: #5282b5;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #86a8cc;
+}
+
+a {
+    color: white;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+nav .aktiv {
+    font-weight: bold;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 24px 0;
+}
+
+.logo {
+    font-size: 40px;
+    font-weight: bold;
+}
+
+.logo span {
+    padding: 3px 7px;
+    background-color: #d71920;
+}
+
+.wetter {
+    font-size: 15px;
+}
+
+.seiten-titel {
+    margin: 0 0 12px;
+    font-size: 22px;
+}
+
+/* Die Nachrichtenkacheln werden mit CSS Grid angeordnet. */
+.nachrichten-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 185px;
+    gap: 5px;
+}
+
+.kachel {
+    position: relative;
+    overflow: hidden;
+    background-color: #294d76;
+}
+
+.kachel img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.kachel::after {
+    position: absolute;
+    inset: 45% 0 0;
+    content: "";
+    background: linear-gradient(transparent, rgb(15 40 70 / 92%));
+}
+
+.gross {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.kachel h2 {
+    position: absolute;
+    z-index: 1;
+    bottom: 0;
+    width: 100%;
+    margin: 0;
+    padding: 10px;
+    font-size: 17px;
+    line-height: 1.25;
+    background-color: rgb(15 40 70 / 78%);
+}
+
+.gross h2 {
+    font-size: 26px;
+}
+
+.video-vorschau {
+    grid-column: span 2;
+}
+
+.play-symbol {
+    position: absolute;
+    z-index: 2;
+    top: 12px;
+    left: 12px;
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    color: #174b81;
+    background: white;
+    border-radius: 50%;
+}
+
+.video-label {
+    position: absolute;
+    z-index: 2;
+    top: 17px;
+    left: 64px;
+    padding: 5px 8px;
+    background: rgb(15 40 70 / 85%);
+}
+
+.meldungen {
+    margin-top: 20px;
+    padding: 12px 20px;
+    background-color: #e8eff7;
+    color: #174b81;
+}
+
+.rubrik {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    border-bottom: 1px solid #b5c6d9;
+    padding: 12px 0;
+}
+
+.rubrik:last-child {
+    border-bottom: 0;
+}
+
+.rubrik h2 {
+    margin: 0;
+    font-size: 19px;
+}
+
+.rubrik ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.rubrik li {
+    padding: 4px 0;
+}
+
+footer {
+    padding: 20px 0;
+    font-size: 13px;
+}
+
+@media (min-width: 651px) {
+    .kachel:nth-child(5),
+    .kachel:nth-child(6) {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 650px) {
+    nav {
+        justify-content: flex-start;
+    }
+
+    .nachrichten-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: none;
+        grid-auto-rows: 160px;
+    }
+
+    .rubrik {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 430px) {
+    .nachrichten-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gross,
+    .video-vorschau,
+    .kachel:nth-child(5),
+    .kachel:nth-child(6) {
+        grid-column: span 1;
+    }
+
+    .gross {
+        grid-row: span 1;
+    }
+}
